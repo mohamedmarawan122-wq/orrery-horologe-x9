@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Orrery Horologe — Watches assembled by hand in Alexandria</title>
 <meta name="description" content="Three limited calibres, assembled by hand. Orrery Horologe.">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="icon" href="data:,"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,500;1,300;1,400&family=Hanken+Grotesk:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#0b0a09;--ink:#ece4d6;--mute:#8d8576;--line:#2a2621;--gold:#c8a36a}
@@ -11,7 +11,7 @@ html{scroll-behavior:smooth}
 body{background:var(--bg);color:var(--ink);font:300 15px/1.65 'Hanken Grotesk',system-ui,sans-serif}
 .serif{font-family:'Cormorant Garamond',Georgia,serif}
 a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
-nav{position:fixed;inset:0 0 auto 0;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:26px 48px;mix-blend-mode:difference;color:#fff}
+nav{position:fixed;inset:0 0 auto 0;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:26px 48px;color:#fff;background:linear-gradient(180deg,rgba(11,10,9,.7),rgba(11,10,9,0))}
 nav .logo{font:italic 400 26px 'Cormorant Garamond',Georgia,serif;letter-spacing:.02em}
 nav ul{display:flex;gap:38px;list-style:none;font-size:10.5px;letter-spacing:.34em;text-transform:uppercase}
 nav button{font-size:10.5px;letter-spacing:.34em;text-transform:uppercase}
@@ -22,7 +22,7 @@ nav button{font-size:10.5px;letter-spacing:.34em;text-transform:uppercase}
 .hero small{text-shadow:0 1px 8px #000;color:#e0bf86;font-size:10.5px;letter-spacing:.38em;text-transform:uppercase;color:var(--gold)}
 .hero h1{font:italic 300 clamp(54px,9vw,138px)/.92 'Cormorant Garamond',Georgia,serif;margin:18px 0 26px}
 .hero p{max-width:420px;color:#b8afa0}
-.gears{position:absolute;right:-90px;top:12vh;z-index:1;width:520px;opacity:.5}
+.gears{position:absolute;right:-60px;top:12vh;z-index:1;width:400px;height:420px;opacity:.5}.gg{position:absolute;will-change:transform;transform:translateZ(0)}.dial img{will-change:transform}@media(pointer:coarse){.hero img{opacity:.62}}
 section{position:relative;padding:150px 48px}
 .eyebrow{font-size:10.5px;letter-spacing:.38em;text-transform:uppercase;color:var(--mute)}
 .manifesto{display:grid;grid-template-columns:1fr 1.6fr;gap:80px;align-items:start;border-top:1px solid var(--line)}
@@ -114,7 +114,7 @@ footer{padding:60px 22px 36px;flex-direction:column;align-items:start;gap:24px}
 
 <header class="hero" id="top">
 <img src="img/hero.webp" alt="Brass and steel watch movement in close up">
-<svg class="gears" id="g1" viewBox="0 0 200 200" fill="none" stroke="#c8a36a" stroke-width=".6"></svg>
+<div class="gears" id="g1"><svg class="gg" id="ga" viewBox="0 0 120 120" fill="none" stroke="#c8a36a" stroke-width=".6" style="left:0;top:60px;width:300px"></svg><svg class="gg" id="gb" viewBox="0 0 120 120" fill="none" stroke="#c8a36a" stroke-width=".6" style="left:260px;top:0;width:130px"></svg><svg class="gg" id="gc" viewBox="0 0 120 120" fill="none" stroke="#c8a36a" stroke-width=".6" style="left:230px;top:230px;width:170px"></svg></div>
 <div class="t"><small>Alexandria, since 2019 · Numbered editions</small>
 <h1>Time, kept<br>by hand.</h1>
 <p>Three calibres. Each one assembled, regulated and signed by a single watchmaker. We make 40 of each, then we stop.</p></div>
@@ -192,9 +192,11 @@ render();
 function gear(cx,cy,r,teeth,id){let d='';const n=teeth*2;for(let i=0;i<n;i++){const a=i/n*Math.PI*2,a2=(i+1)/n*Math.PI*2,rr=i%2?r*.9:r;d+=(i?'L':'M')+(cx+Math.cos(a)*rr).toFixed(2)+' '+(cy+Math.sin(a)*rr).toFixed(2)+'L'+(cx+Math.cos(a2-.001)*rr).toFixed(2)+' '+(cy+Math.sin(a2-.001)*rr).toFixed(2)}
 let sp='';for(let i=0;i<5;i++){const a=i/5*Math.PI*2;sp+=`<line x1="${cx}" y1="${cy}" x2="${cx+Math.cos(a)*r*.8}" y2="${cy+Math.sin(a)*r*.8}"/>`}
 return `<g id="${id}" style="transform-origin:${cx}px ${cy}px"><path d="${d}Z"/><circle cx="${cx}" cy="${cy}" r="${r*.22}"/><circle cx="${cx}" cy="${cy}" r="${r*.78}"/>${sp}</g>`}
-$('#g1').innerHTML=gear(80,90,60,24,'ga')+gear(162,38,26,12,'gb')+gear(150,150,34,16,'gc');
-const ga=$('#ga'),gb=$('#gb'),gc=$('#gc'),par=$('#par');
-function tick(){const y=scrollY;ga.style.transform=`rotate(${y*.06}deg)`;gb.style.transform=`rotate(${-y*.12}deg)`;gc.style.transform=`rotate(${-y*.09}deg)`;
-const r=par.parentElement.getBoundingClientRect();par.style.transform=`translateY(${(r.top-innerHeight/2)*-.12}px)`}
-addEventListener('scroll',tick,{passive:true});tick();
+$('#ga').innerHTML=gear(60,60,56,24,'x1');$('#gb').innerHTML=gear(60,60,56,12,'x2');$('#gc').innerHTML=gear(60,60,56,16,'x3');
+const ga=$('#ga'),gb=$('#gb'),gc=$('#gc'),par=$('#par'),heroEl=$('.hero');let tk=0,pend=false;
+function tick(){pend=false;const y=scrollY;
+if(y<innerHeight*1.2){ga.style.transform=`rotate(${y*.06}deg)`;gb.style.transform=`rotate(${-y*.12}deg)`;gc.style.transform=`rotate(${-y*.09}deg)`}
+const r=par.parentElement.getBoundingClientRect();if(r.bottom>0&&r.top<innerHeight)par.style.transform=`translate3d(0,${((r.top-innerHeight/2)*-.12).toFixed(1)}px,0)`}
+const req=()=>{if(!pend){pend=true;requestAnimationFrame(tick)}};
+addEventListener('scroll',req,{passive:true});tick();
 </script></body></html>
