@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Orrery Horologe — Watches assembled by hand in Alexandria</title>
+<meta name="description" content="Three limited calibres, assembled by hand. Orrery Horologe.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,500;1,300;1,400&family=Hanken+Grotesk:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b0a09;--ink:#ece4d6;--mute:#8d8576;--line:#2a2621;--gold:#c8a36a}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font:300 15px/1.65 'Hanken Grotesk',system-ui,sans-serif}
+.serif{font-family:'Cormorant Garamond',Georgia,serif}
+a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+nav{position:fixed;inset:0 0 auto 0;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:26px 48px;mix-blend-mode:difference;color:#fff}
+nav .logo{font:italic 400 26px 'Cormorant Garamond',Georgia,serif;letter-spacing:.02em}
+nav ul{display:flex;gap:38px;list-style:none;font-size:10.5px;letter-spacing:.34em;text-transform:uppercase}
+nav button{font-size:10.5px;letter-spacing:.34em;text-transform:uppercase}
+.hero{position:relative;height:100vh;min-height:620px;overflow:hidden;display:flex;align-items:flex-end}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.62}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,10,9,.35),rgba(11,10,9,0) 40%,var(--bg))}
+.hero .t{position:relative;z-index:2;padding:0 48px 9vh;max-width:1100px}
+.hero small{text-shadow:0 1px 8px #000;color:#e0bf86;font-size:10.5px;letter-spacing:.38em;text-transform:uppercase;color:var(--gold)}
+.hero h1{font:italic 300 clamp(54px,9vw,138px)/.92 'Cormorant Garamond',Georgia,serif;margin:18px 0 26px}
+.hero p{max-width:420px;color:#b8afa0}
+.gears{position:absolute;right:-90px;top:12vh;z-index:1;width:520px;opacity:.5}
+section{position:relative;padding:150px 48px}
+.eyebrow{font-size:10.5px;letter-spacing:.38em;text-transform:uppercase;color:var(--mute)}
+.manifesto{display:grid;grid-template-columns:1fr 1.6fr;gap:80px;align-items:start;border-top:1px solid var(--line)}
+.manifesto h2{font:300 clamp(34px,4.4vw,64px)/1.08 'Cormorant Garamond',Georgia,serif}
+.manifesto h2 em{color:var(--gold)}
+.manifesto p{color:#a99f8f;margin-top:26px;max-width:480px}
+.stats{display:flex;gap:56px;margin-top:54px}
+.stats b{display:block;font:300 54px/1 'Cormorant Garamond',Georgia,serif;color:var(--ink)}
+.stats span{font-size:10.5px;letter-spacing:.28em;text-transform:uppercase;color:var(--mute)}
+.dial{height:46vh;min-height:300px;overflow:hidden;padding:0}
+.dial img{width:100%;height:120%;object-fit:cover;opacity:.8;will-change:transform}
+.coll-h{display:flex;justify-content:space-between;align-items:end;margin-bottom:70px}
+.coll-h h2{font:italic 300 clamp(44px,6vw,92px)/1 'Cormorant Garamond',Georgia,serif}
+.row{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:1px solid var(--line)}
+.w{padding:46px 34px 40px;border-right:1px solid var(--line);cursor:pointer;position:relative;text-align:left;transition:background .5s}
+.w:last-child{border-right:0}.w:hover{background:#12100e}
+.w .no{font:italic 300 15px 'Cormorant Garamond',Georgia,serif;color:var(--mute)}
+.w .ph{aspect-ratio:4/5;margin:22px 0;overflow:hidden;background:#000}
+.w .ph img{width:100%;height:100%;object-fit:cover;transition:transform 1.4s cubic-bezier(.2,.7,.2,1)}
+.w:hover .ph img{transform:scale(1.06)}
+.w h3{font:400 32px/1.1 'Cormorant Garamond',Georgia,serif}
+.w .m{display:flex;justify-content:space-between;margin-top:12px;color:var(--mute);font-size:12.5px;letter-spacing:.06em}
+.craft{display:grid;grid-template-columns:1fr 1fr;gap:0;padding:0;border-top:1px solid var(--line)}
+.craft img{width:100%;height:100%;min-height:640px;object-fit:cover}
+.craft .c{padding:120px 64px;display:flex;flex-direction:column;justify-content:center}
+.craft h2{font:300 clamp(34px,4vw,58px)/1.1 'Cormorant Garamond',Georgia,serif;margin:20px 0 28px}
+.craft li{list-style:none;padding:18px 0;border-top:1px solid var(--line);display:flex;gap:26px;color:#a99f8f}
+.craft li i{font:italic 300 22px 'Cormorant Garamond',Georgia,serif;color:var(--gold);min-width:30px}
+footer{padding:90px 48px 50px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:end;color:var(--mute);font-size:12px;letter-spacing:.08em}
+footer .big{font:italic 300 clamp(60px,12vw,190px)/.8 'Cormorant Garamond',Georgia,serif;color:var(--ink)}
+/* detail */
+dialog{border:0;background:transparent;color:var(--ink);max-width:none;max-height:none;width:100%;height:100%}
+dialog::backdrop{background:rgba(5,4,4,.88);backdrop-filter:blur(6px)}
+.pd{display:grid;grid-template-columns:1.1fr 1fr;height:100%;background:var(--bg)}
+.pd .im{background:#000;overflow:hidden}.pd .im img{width:100%;height:100%;object-fit:cover}
+.pd .tx{padding:90px 64px;overflow:auto;position:relative}
+.pd h2{font:italic 300 clamp(48px,5vw,80px)/1 'Cormorant Garamond',Georgia,serif;margin:14px 0 8px}
+.pd .pr{font:300 28px 'Cormorant Garamond',Georgia,serif;color:var(--gold);margin-bottom:26px}
+.spec{margin:30px 0;border-top:1px solid var(--line)}
+.spec div{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--line);font-size:13px}
+.spec span:first-child{color:var(--mute);letter-spacing:.16em;text-transform:uppercase;font-size:10.5px;padding-top:2px}
+.strap{display:flex;gap:10px;margin:8px 0 30px}
+.strap button{padding:10px 18px;border:1px solid var(--line);font-size:11px;letter-spacing:.2em;text-transform:uppercase}
+.strap button.on{border-color:var(--gold);color:var(--gold)}
+.btn{display:block;width:100%;padding:20px;border:1px solid var(--gold);color:var(--gold);letter-spacing:.34em;text-transform:uppercase;font-size:11px;transition:.3s}
+.btn:hover{background:var(--gold);color:#0b0a09}
+.x{position:absolute;top:30px;right:34px;font-size:10.5px;letter-spacing:.34em;text-transform:uppercase;color:var(--mute);z-index:3}
+/* tray: bottom case */
+#tray{position:fixed;left:0;right:0;bottom:0;z-index:40;background:#14110e;border-top:1px solid var(--gold);transform:translateY(102%);transition:transform .7s cubic-bezier(.2,.7,.2,1);max-height:88vh;overflow:auto}
+#tray.open{transform:none}
+.tr-in{display:grid;grid-template-columns:1fr 340px;gap:0}
+.tr-l{padding:34px 48px}
+.tr-l h4{font:italic 300 30px 'Cormorant Garamond',Georgia,serif;display:flex;justify-content:space-between;align-items:baseline}
+.tr-l h4 button{font:300 10.5px 'Hanken Grotesk';letter-spacing:.3em;text-transform:uppercase;color:var(--mute)}
+.slots{display:flex;gap:18px;margin-top:24px;overflow-x:auto;padding-bottom:10px}
+.slot{flex:0 0 190px;border:1px solid var(--line);padding:12px;position:relative;background:#0e0c0a}
+.slot img{width:100%;aspect-ratio:1;object-fit:cover}
+.slot b{display:block;font:400 19px 'Cormorant Garamond',Georgia,serif;margin-top:10px}
+.slot small{color:var(--mute);font-size:11.5px;display:block}
+.slot .q{display:flex;justify-content:space-between;align-items:center;margin-top:8px;font-size:12px}
+.slot .q button{width:26px;height:26px;border:1px solid var(--line)}
+.slot .rm{position:absolute;top:6px;right:8px;font-size:18px;color:#fff;mix-blend-mode:difference}
+.empty{color:var(--mute);padding:30px 0;font:italic 300 22px 'Cormorant Garamond',Georgia,serif}
+.tr-r{padding:34px 40px;border-left:1px solid var(--line);background:#100e0b}
+.tr-r .ln{display:flex;justify-content:space-between;padding:7px 0;font-size:13px;color:#a99f8f}
+.tr-r .tot{font:300 38px 'Cormorant Garamond',Georgia,serif;color:var(--ink);border-top:1px solid var(--line);margin:12px 0 22px;padding-top:12px;display:flex;justify-content:space-between;align-items:baseline}
+.tr-r .tot span{font:300 10.5px 'Hanken Grotesk';letter-spacing:.3em;text-transform:uppercase;color:var(--mute)}
+.tr-r form{display:none}.tr-r.co form{display:block}.tr-r.co .go{display:none}
+.tr-r input,.tr-r textarea{width:100%;background:transparent;border:0;border-bottom:1px solid var(--line);padding:12px 0;color:var(--ink);font:inherit;margin-bottom:6px;outline:0}
+.tr-r input:focus{border-color:var(--gold)}
+.pay{font-size:11px;color:var(--mute);margin:10px 0 18px;letter-spacing:.04em}
+#done{position:fixed;inset:0;z-index:60;background:var(--bg);display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:30px}
+#done.on{display:flex}
+#done h2{font:italic 300 clamp(48px,7vw,104px)/1 'Cormorant Garamond',Georgia,serif;margin:20px 0}
+#done p{color:#a99f8f;max-width:420px;margin-bottom:34px}
+#done .btn{width:auto;padding:18px 44px}
+@media(max-width:820px){
+nav{padding:20px 22px}nav ul{display:none}
+section{padding:90px 22px}.hero .t{padding:0 22px 8vh}.gears{width:300px;right:-80px}
+.manifesto{grid-template-columns:1fr;gap:30px}.stats{gap:28px}.stats b{font-size:40px}
+.row{grid-template-columns:1fr}.w{border-right:0;border-bottom:1px solid var(--line)}
+.craft{grid-template-columns:1fr}.craft img{min-height:380px}.craft .c{padding:60px 22px}
+footer{padding:60px 22px 36px;flex-direction:column;align-items:start;gap:24px}
+.pd{grid-template-columns:1fr;grid-template-rows:34vh 1fr}.pd .tx{padding:34px 22px 50px}
+.tr-in{grid-template-columns:1fr}.tr-l{padding:26px 22px}.tr-r{border-left:0;border-top:1px solid var(--line);padding:26px 22px}
+}
+</style></head><body>
+<nav><a class="logo" href="#top">Orrery</a><ul><li><a href="#about">House</a></li><li><a href="#collection">Calibres</a></li><li><a href="#atelier">Atelier</a></li></ul><button id="bagbtn">Case (<span id="cnt">0</span>)</button></nav>
+
+<header class="hero" id="top">
+<img src="img/hero.webp" alt="Brass and steel watch movement in close up">
+<svg class="gears" id="g1" viewBox="0 0 200 200" fill="none" stroke="#c8a36a" stroke-width=".6"></svg>
+<div class="t"><small>Alexandria, since 2019 · Numbered editions</small>
+<h1>Time, kept<br>by hand.</h1>
+<p>Three calibres. Each one assembled, regulated and signed by a single watchmaker. We make 40 of each, then we stop.</p></div>
+</header>
+
+<section class="manifesto" id="about">
+<div><div class="eyebrow">The house</div></div>
+<div><h2>We do not chase thin. We chase <em>honest</em>, a movement you can open, read, and still fix in thirty years.</h2>
+<p>Orrery began in a rented room above a clock repairer's shop. The bridges are still finished by file and stone, the dials are still stamped one at a time. Nothing here is rushed, and it shows.</p>
+<div class="stats"><div><b>40</b><span>per calibre</span></div><div><b>212</b><span>parts, hand set</span></div><div><b>3 yr</b><span>service promise</span></div></div></div>
+</section>
+
+<section class="dial"><img id="par" src="img/dial.webp" alt="Dial macro"></section>
+
+<section id="collection">
+<div class="coll-h"><h2>The calibres</h2><div class="eyebrow">Select to open</div></div>
+<div class="row" id="row"></div>
+</section>
+
+<section class="craft" id="atelier">
+<img src="img/craft.webp" alt="Watchmaker placing a gear with tweezers">
+<div class="c"><div class="eyebrow">The atelier</div><h2>Four hundred hours before a single watch leaves.</h2>
+<ul><li><i>i</i><span>Plates and bridges cut, then finished by hand with file and stone.</span></li><li><i>ii</i><span>Movement assembled and regulated in five positions over two weeks.</span></li><li><i>iii</i><span>Cased, tested for 48 hours on the wrist, and numbered.</span></li></ul></div>
+</section>
+
+<footer><div class="big">Orrery</div><div>Atelier visits by appointment · Alexandria, Egypt<br>© 2026 Orrery Horologe</div></footer>
+
+<dialog id="dlg"><div class="pd"><div class="im"><img id="pi" alt=""></div><div class="tx"><button class="x" id="dx">Close</button>
+<div class="eyebrow" id="pn"></div><h2 id="pt"></h2><div class="pr" id="pp"></div><p id="pd" style="color:#a99f8f"></p>
+<div class="spec" id="ps"></div>
+<div class="eyebrow" style="margin-bottom:10px">Strap</div><div class="strap" id="st"></div>
+<button class="btn" id="add">Place in case</button></div></div></dialog>
+
+<aside id="tray"><div class="tr-in"><div class="tr-l"><h4>Your case <button id="tx">Close</button></h4><div class="slots" id="slots"></div></div>
+<div class="tr-r" id="trr"><div id="lines"></div><div class="tot"><span>Total</span><b id="tot" style="font-weight:300"></b></div>
+<button class="btn go" id="co">Arrange delivery</button>
+<form id="f"><input name="n" placeholder="Full name" required><input name="p" placeholder="Phone" required><input name="a" placeholder="Delivery address, city" required>
+<div class="pay">Pay on delivery · insured courier · 14 day return</div><button class="btn" type="submit">Confirm order</button></form></div></div></aside>
+
+<div id="done"><div class="eyebrow">Order received</div><h2 id="dn">Thank you.</h2><p id="dm"></p><button class="btn" id="dc">Back to the house</button></div>
+
+<script>
+const W=[
+{id:'w1',n:'No. 01',name:'Solenne',price:38500,img:'img/w1.webp',cal:'Rose gold, 38 mm',d:'A dress watch in 18 ct rose gold with a warm silvered dial and a slim hand wound calibre.',s:[['Case','18 ct rose gold · 38 mm'],['Movement','Hand wound · 46 h reserve'],['Glass','Domed sapphire'],['Edition','40 pieces']],straps:['Brown calf','Black calf']},
+{id:'w2',n:'No. 02',name:'Meridian',price:29900,img:'img/w2.webp',cal:'Steel, blue dial',d:'Brushed steel with a sunburst blue dial. Our everyday watch, water resistant to 100 metres.',s:[['Case','316L steel · 40 mm'],['Movement','Automatic · 56 h reserve'],['Glass','Flat sapphire'],['Edition','40 pieces']],straps:['Steel bracelet','Blue leather']},
+{id:'w3',n:'No. 03',name:'Nocturne',price:34200,img:'img/w3.webp',cal:'Black ceramic',d:'Matte black ceramic case with a champagne dial. Dark outside, warm inside.',s:[['Case','Black ceramic · 41 mm'],['Movement','Automatic · 60 h reserve'],['Glass','Domed sapphire'],['Edition','40 pieces']],straps:['Black rubber','Tan leather']}];
+const $=s=>document.querySelector(s),fmt=n=>'EGP '+n.toLocaleString('en-US');
+let cart=JSON.parse(localStorage.getItem('orr-cart')||'[]'),cur=null,strap=0;
+const save=()=>localStorage.setItem('orr-cart',JSON.stringify(cart));
+$('#row').innerHTML=W.map(w=>`<button class="w" data-id="${w.id}"><div class="no">${w.n}</div><div class="ph"><img src="${w.img}" alt="${w.name}" loading="lazy"></div><h3>${w.name}</h3><div class="m"><span>${w.cal}</span><span>${fmt(w.price)}</span></div></button>`).join('');
+document.querySelectorAll('.w').forEach(b=>b.onclick=()=>open(b.dataset.id));
+function open(id){cur=W.find(w=>w.id===id);strap=0;$('#pi').src=cur.img;$('#pn').textContent=cur.n+' · '+cur.cal;$('#pt').textContent=cur.name;$('#pp').textContent=fmt(cur.price);$('#pd').textContent=cur.d;
+$('#ps').innerHTML=cur.s.map(r=>`<div><span>${r[0]}</span><span>${r[1]}</span></div>`).join('');
+$('#st').innerHTML=cur.straps.map((s,i)=>`<button class="${i?'':'on'}" data-i="${i}">${s}</button>`).join('');
+$('#st').querySelectorAll('button').forEach(b=>b.onclick=()=>{strap=+b.dataset.i;$('#st').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b))});
+$('#dlg').showModal()}
+$('#dx').onclick=()=>$('#dlg').close();
+$('#add').onclick=()=>{const k=cur.id+'|'+cur.straps[strap],e=cart.find(c=>c.k===k);e?e.q++:cart.push({k,id:cur.id,strap:cur.straps[strap],q:1});save();$('#dlg').close();render();tray(true)};
+function render(){const n=cart.reduce((a,c)=>a+c.q,0);$('#cnt').textContent=n;
+$('#slots').innerHTML=cart.length?cart.map((c,i)=>{const w=W.find(x=>x.id===c.id);return `<div class="slot"><button class="rm" data-r="${i}">×</button><img src="${w.img}" alt=""><b>${w.name}</b><small>${c.strap}</small><div class="q"><span>${fmt(w.price*c.q)}</span><span><button data-m="${i}">−</button> ${c.q} <button data-p="${i}">+</button></span></div></div>`}).join(''):'<div class="empty">The case is empty.</div>';
+const sub=cart.reduce((a,c)=>a+W.find(x=>x.id===c.id).price*c.q,0);
+$('#lines').innerHTML=cart.map(c=>{const w=W.find(x=>x.id===c.id);return `<div class="ln"><span>${w.name} × ${c.q}</span><span>${fmt(w.price*c.q)}</span></div>`}).join('')+`<div class="ln"><span>Insured delivery</span><span>${cart.length?'Included':'—'}</span></div>`;
+$('#tot').textContent=fmt(sub);$('#co').disabled=!cart.length;$('#co').style.opacity=cart.length?1:.4}
+$('#slots').onclick=e=>{const t=e.target,g=a=>t.dataset[a];if(g('r')!==undefined)cart.splice(+g('r'),1);else if(g('p')!==undefined)cart[+g('p')].q++;else if(g('m')!==undefined){const c=cart[+g('m')];c.q>1?c.q--:cart.splice(+g('m'),1)}else return;save();render()};
+function tray(o){$('#tray').classList.toggle('open',o);if(!o)$('#trr').classList.remove('co')}
+$('#bagbtn').onclick=()=>tray(true);$('#tx').onclick=()=>tray(false);
+$('#co').onclick=()=>{if(cart.length)$('#trr').classList.add('co')};
+$('#f').onsubmit=e=>{e.preventDefault();const f=new FormData(e.target),id='OR-'+Math.floor(1000+Math.random()*9000);
+const o=JSON.parse(localStorage.getItem('orr-orders')||'[]');o.push({id,n:f.get('n'),p:f.get('p'),a:f.get('a'),cart,t:Date.now()});localStorage.setItem('orr-orders',JSON.stringify(o));
+$('#dn').textContent='Thank you, '+f.get('n').split(' ')[0]+'.';$('#dm').textContent='Order '+id+' is in the atelier queue. We will call '+f.get('p')+' to confirm delivery within one working day.';
+cart=[];save();render();tray(false);e.target.reset();$('#done').classList.add('on')};
+$('#dc').onclick=()=>{$('#done').classList.remove('on');scrollTo(0,0)};
+render();
+/* gears */
+function gear(cx,cy,r,teeth,id){let d='';const n=teeth*2;for(let i=0;i<n;i++){const a=i/n*Math.PI*2,a2=(i+1)/n*Math.PI*2,rr=i%2?r*.9:r;d+=(i?'L':'M')+(cx+Math.cos(a)*rr).toFixed(2)+' '+(cy+Math.sin(a)*rr).toFixed(2)+'L'+(cx+Math.cos(a2-.001)*rr).toFixed(2)+' '+(cy+Math.sin(a2-.001)*rr).toFixed(2)}
+let sp='';for(let i=0;i<5;i++){const a=i/5*Math.PI*2;sp+=`<line x1="${cx}" y1="${cy}" x2="${cx+Math.cos(a)*r*.8}" y2="${cy+Math.sin(a)*r*.8}"/>`}
+return `<g id="${id}" style="transform-origin:${cx}px ${cy}px"><path d="${d}Z"/><circle cx="${cx}" cy="${cy}" r="${r*.22}"/><circle cx="${cx}" cy="${cy}" r="${r*.78}"/>${sp}</g>`}
+$('#g1').innerHTML=gear(80,90,60,24,'ga')+gear(162,38,26,12,'gb')+gear(150,150,34,16,'gc');
+const ga=$('#ga'),gb=$('#gb'),gc=$('#gc'),par=$('#par');
+function tick(){const y=scrollY;ga.style.transform=`rotate(${y*.06}deg)`;gb.style.transform=`rotate(${-y*.12}deg)`;gc.style.transform=`rotate(${-y*.09}deg)`;
+const r=par.parentElement.getBoundingClientRect();par.style.transform=`translateY(${(r.top-innerHeight/2)*-.12}px)`}
+addEventListener('scroll',tick,{passive:true});tick();
+</script></body></html>
